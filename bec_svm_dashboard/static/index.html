@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEC-SVM Dashboard</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #111;
+      --panel: #1a1a1a;
+      --border: #333;
+      --text: #eee;
+      --muted: #999;
+      --accent: #e85d04;
+      --fire: #ff4444;
+      --spark: #ffcc00;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    select, input[type="file"], input[type="number"], input[type="range"] {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    select, input[type="number"] {
+      background: #222;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .row input[type="range"] { flex: 1; margin: 0; }
+
+    button {
+      width: 100%;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      min-height: 1.4em;
+    }
+
+    .summary {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      background: #222;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.85rem;
+    }
+
+    .video-wrap {
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-wrap video {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      background: #000;
+    }
+
+    .video-caption {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .video-actions {
+      display: flex;
+      gap: 12px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .video-actions a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .video-actions a:hover {
+      text-decoration: underline;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th { color: var(--muted); font-weight: 500; }
+
+    .label-fire { color: var(--fire); }
+    .label-spark { color: var(--spark); }
+    .label-flame { color: var(--fire); }
+
+    .empty {
+      color: var(--muted);
+      padding: 24px 0;
+      text-align: center;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: -6px 0 12px;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-row button {
+      width: auto;
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      background: #2a2a2a;
+      border: 1px solid var(--border);
+    }
+
+    .preset-row button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .model-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>BEC-SVM Dashboard</h1>
+    <p class="subtitle">Upload RGB video — converted to synthetic events, run through BEC-SVM, and played back as an event-view video.</p>
+
+    <div class="grid">
+      <section class="panel">
+        <label for="model">Model</label>
+        <select id="model"></select>
+        <div id="model-desc" class="model-desc"></div>
+
+        <label for="video">Video file</label>
+        <input id="video" type="file" accept="video/*">
+
+        <div class="preset-row">
+          <button type="button" id="preset-balanced" class="active">Balanced (recommended)</button>
+          <button type="button" id="preset-strict">Strict (fewer FP)</button>
+        </div>
+
+        <label>Score threshold: <span id="score-val">0.20</span></label>
+        <div class="row">
+          <input id="score" type="range" min="0.1" max="0.99" step="0.01" value="0.20">
+        </div>
+        <p class="hint">Use each model's tuned threshold (0.1–0.3). Values near 0.5 suppress most detections.</p>
+
+        <label for="event-threshold">Event pixel threshold</label>
+        <input id="event-threshold" type="number" value="20" min="5" max="60">
+        <p class="hint">Higher = fewer synthetic events from noise (try 20–30).</p>
+
+        <label for="width">Resize width (px)</label>
+        <input id="width" type="number" value="173" min="64" max="1280">
+
+        <label for="candidate-num">Max proposals per window</label>
+        <input id="candidate-num" type="number" value="2" min="1" max="40">
+        <p class="hint">Use 2 for binary models, 3 for multiclass (matches training).</p>
+
+        <label for="proposal">Proposal mode</label>
+        <select id="proposal">
+          <option value="bec">bec (events only)</option>
+          <option value="hybrid">hybrid (event + RGB)</option>
+        </select>
+        <p class="hint">bec matches eval settings; hybrid adds RGB motion proposals (more FP).</p>
+
+        <label for="nms">NMS IoU</label>
+        <input id="nms" type="number" value="0.4" min="0.1" max="0.9" step="0.05">
+        <p class="hint">Lower = merge overlapping boxes more aggressively.</p>
+
+        <label for="min-windows">Min consecutive windows</label>
+        <input id="min-windows" type="number" value="2" min="1" max="5">
+        <p class="hint">Require detections in N windows in a row before showing (filters flashes).</p>
+
+        <button id="run">Run inference</button>
+        <div id="status" class="status"></div>
+      </section>
+
+      <section class="panel">
+        <div id="summary" class="summary"></div>
+        <div id="video-output" class="video-wrap" hidden>
+          <video id="event-video" controls playsinline autoplay loop></video>
+          <div id="video-caption" class="video-caption"></div>
+          <div class="video-actions">
+            <a id="download-link" href="#" download="bec_svm_events.mp4">Download event video</a>
+          </div>
+        </div>
+        <div id="results">
+          <p class="empty">Event-view video and detections will appear here after inference.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const modelSelect = document.getElementById("model");
+    const modelDesc = document.getElementById("model-desc");
+    const videoInput = document.getElementById("video");
+    const scoreInput = document.getElementById("score");
+    const scoreVal = document.getElementById("score-val");
+    const widthInput = document.getElementById("width");
+    const eventThresholdInput = document.getElementById("event-threshold");
+    const candidateNumInput = document.getElementById("candidate-num");
+    const nmsInput = document.getElementById("nms");
+    const minWindowsInput = document.getElementById("min-windows");
+    const proposalInput = document.getElementById("proposal");
+    const presetBalancedBtn = document.getElementById("preset-balanced");
+    const presetStrictBtn = document.getElementById("preset-strict");
+    const runBtn = document.getElementById("run");
+    const statusEl = document.getElementById("status");
+    const summaryEl = document.getElementById("summary");
+    const videoOutputEl = document.getElementById("video-output");
+    const eventVideoEl = document.getElementById("event-video");
+    const videoCaptionEl = document.getElementById("video-caption");
+    const downloadLinkEl = document.getElementById("download-link");
+    const resultsEl = document.getElementById("results");
+
+    let models = [];
+    let selectedModel = null;
+
+    scoreInput.addEventListener("input", () => {
+      scoreVal.textContent = Number(scoreInput.value).toFixed(2);
+    });
+
+    function applyPreset(name) {
+      presetBalancedBtn.classList.toggle("active", name === "balanced");
+      presetStrictBtn.classList.toggle("active", name === "strict");
+      if (name === "strict") {
+        scoreInput.value = String(selectedModel?.score_threshold ?? 0.5);
+        eventThresholdInput.value = "25";
+        candidateNumInput.value = String(selectedModel?.candidate_num ?? 1);
+        proposalInput.value = "bec";
+        nmsInput.value = String(selectedModel?.nms_iou ?? 0.4);
+        minWindowsInput.value = "2";
+      } else {
+        scoreInput.value = String(selectedModel?.score_threshold_f1 ?? selectedModel?.score_threshold ?? 0.2);
+        eventThresholdInput.value = "15";
+        candidateNumInput.value = String(selectedModel?.candidate_num || 5);
+        proposalInput.value = selectedModel?.rgb_friendly ? "bec" : "bec";
+        nmsInput.value = String(selectedModel?.nms_iou ?? 0.4);
+        minWindowsInput.value = "1";
+      }
+      scoreVal.textContent = Number(scoreInput.value).toFixed(2);
+    }
+
+    presetBalancedBtn.addEventListener("click", () => applyPreset("balanced"));
+    presetStrictBtn.addEventListener("click", () => applyPreset("strict"));
+
+    modelSelect.addEventListener("change", () => {
+      selectedModel = models.find((item) => item.path === modelSelect.value);
+      if (!selectedModel) return;
+      const labels = Object.values(selectedModel.labels || {}).join(", ") || "unknown";
+      const tag = selectedModel.rgb_friendly ? "RGB-friendly" : "v2e-trained (synthetic events from RGB)";
+      modelDesc.textContent = `${selectedModel.description} · ${tag} · labels: ${labels}`;
+      const threshold = selectedModel.score_threshold ?? 0.5;
+      scoreInput.value = String(threshold);
+      scoreVal.textContent = Number(threshold).toFixed(2);
+      candidateNumInput.value = String(selectedModel.candidate_num ?? (selectedModel.mode === "binary" ? 2 : 3));
+      nmsInput.value = String(selectedModel.nms_iou ?? 0.4);
+      if (presetStrictBtn.classList.contains("active")) {
+        applyPreset("strict");
+      }
+    });
+
+    async function loadModels() {
+      statusEl.textContent = "Loading models…";
+      const response = await fetch("/api/models");
+      const data = await response.json();
+      models = (data.models || []).sort((a, b) => Number(b.rgb_friendly) - Number(a.rgb_friendly));
+      modelSelect.innerHTML = "";
+
+      const preferred =
+        models.find((m) => m.id === "binary_fire_flame_only") ||
+        models.find((m) => m.id === "multiclass_v2e_fire_spark") ||
+        models[0];
+      for (const model of models) {
+        const option = document.createElement("option");
+        option.value = model.path;
+        option.textContent = model.id;
+        if (preferred && model.id === preferred.id) option.selected = true;
+        modelSelect.appendChild(option);
+      }
+
+      modelSelect.dispatchEvent(new Event("change"));
+      applyPreset("balanced");
+      statusEl.textContent = `${models.length} model(s) available.`;
+    }
+
+    function labelClass(name) {
+      const lower = String(name).toLowerCase();
+      if (lower.includes("fire") || lower.includes("flame")) return "label-fire";
+      if (lower.includes("spark")) return "label-spark";
+      return "";
+    }
+
+    function renderResults(data) {
+      summaryEl.innerHTML = "";
+      for (const [label, count] of Object.entries(data.summary || {})) {
+        const chip = document.createElement("span");
+        chip.className = "chip " + labelClass(label);
+        chip.textContent = `${label}: ${count}`;
+        summaryEl.appendChild(chip);
+      }
+      if (!Object.keys(data.summary || {}).length) {
+        summaryEl.innerHTML = '<span class="chip">No detections above threshold</span>';
+      }
+
+      if (data.event_video_url) {
+        const videoUrl = `${data.event_video_url}?t=${Date.now()}`;
+        videoOutputEl.hidden = false;
+        eventVideoEl.src = videoUrl;
+        eventVideoEl.load();
+        downloadLinkEl.href = videoUrl;
+        downloadLinkEl.download = `${data.model_id}_events.mp4`;
+        videoCaptionEl.textContent =
+          `Event-view output · ${data.video.width}×${data.video.height} · ${data.video.fps.toFixed(1)} fps · ${data.video.frames_written} frames · ON=yellow/red, OFF=blue`;
+      }
+
+      const windows = data.detection_windows || [];
+      if (!windows.length) {
+        resultsEl.innerHTML = '<p class="empty">No detections above threshold.</p>';
+        return;
+      }
+
+      const rows = windows
+        .flatMap((window) =>
+          window.predictions.map((pred) => ({
+            time: window.timestamp_s.toFixed(2),
+            frame: window.frame_index,
+            label: pred.label,
+            score: pred.score,
+            box: pred.box_xywh_norm.map((v) => v.toFixed(3)).join(", "),
+          }))
+        )
+        .slice(0, 200);
+
+      resultsEl.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Time (s)</th>
+              <th>Frame</th>
+              <th>Label</th>
+              <th>Score</th>
+              <th>Box (norm xywh)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows
+              .map(
+                (row) => `
+              <tr>
+                <td>${row.time}</td>
+                <td>${row.frame}</td>
+                <td class="${labelClass(row.label)}">${row.label}</td>
+                <td>${(row.score * 100).toFixed(1)}%</td>
+                <td>${row.box}</td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>`;
+    }
+
+    runBtn.addEventListener("click", async () => {
+      const file = videoInput.files[0];
+      if (!file) {
+        statusEl.textContent = "Choose a video file first.";
+        return;
+      }
+      if (!modelSelect.value) {
+        statusEl.textContent = "No model selected.";
+        return;
+      }
+
+      runBtn.disabled = true;
+      statusEl.textContent = "Running inference and rendering event video… this may take a minute.";
+      videoOutputEl.hidden = true;
+      eventVideoEl.removeAttribute("src");
+
+      const form = new FormData();
+      form.append("video", file);
+      form.append("model_path", modelSelect.value);
+      form.append("score_threshold", scoreInput.value);
+      form.append("window_ms", "33");
+      form.append("image_width", widthInput.value);
+      form.append("threshold", eventThresholdInput.value);
+      form.append("candidate_num", candidateNumInput.value);
+      form.append("proposal_mode", proposalInput.value);
+      form.append("nms_iou", nmsInput.value);
+      form.append("min_consecutive_windows", minWindowsInput.value);
+
+      try {
+        const response = await fetch("/api/predict", { method: "POST", body: form });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.detail || "Inference failed.");
+        }
+        renderResults(data);
+        const total = Object.values(data.summary || {}).reduce((a, b) => a + b, 0);
+        statusEl.textContent = `Done. ${total} detection(s) across ${data.video.frames_processed} windows.`;
+      } catch (error) {
+        statusEl.textContent = error.message;
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+
+    loadModels().catch((error) => {
+      statusEl.textContent = "Failed to load models: " + error.message;
+    });
+  </script>
+</body>
+</html>

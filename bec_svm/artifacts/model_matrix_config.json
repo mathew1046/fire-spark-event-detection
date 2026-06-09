@@ -1,0 +1,32 @@
+[
+  {
+    "id": "binary_fire_flame_spark_flade",
+    "description": "2-class: fire+flame+spark -> Flame (improved pipeline)",
+    "model": "artifacts/bec_svm_fire_spark_flade_v2e_improved.joblib",
+    "mode": "binary",
+    "candidate_num": 2,
+    "nms_iou": 0.4,
+    "score_threshold": 0.3,
+    "score_threshold_f1": 0.3
+  },
+  {
+    "id": "binary_fire_flame_only",
+    "description": "2-class: fire+flame -> Flame (improved pipeline)",
+    "model": "artifacts/bec_svm_fire_flade_v2e_improved.joblib",
+    "mode": "binary",
+    "candidate_num": 2,
+    "nms_iou": 0.4,
+    "score_threshold": 0.2,
+    "score_threshold_f1": 0.2
+  },
+  {
+    "id": "multiclass_v2e_fire_spark",
+    "description": "3-class: background / fire / spark (improved pipeline)",
+    "model": "artifacts/bec_svm_v2e_3class_improved.joblib",
+    "mode": "multiclass",
+    "candidate_num": 3,
+    "nms_iou": 0.4,
+    "score_threshold": 0.2,
+    "score_threshold_f1": 0.2
+  }
+]

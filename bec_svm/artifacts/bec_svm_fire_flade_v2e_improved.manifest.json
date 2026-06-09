@@ -1,0 +1,449 @@
+{
+  "task": "binary (Flame vs background) BEC-SVM from FlaDE + v2e rgb categories ['fire', 'negative']",
+  "multiclass": false,
+  "labels": {
+    "0": "background",
+    "1": "Flame"
+  },
+  "uses_rgb_features": false,
+  "feature_names": [
+    "event_output_rate",
+    "aspect_ratio",
+    "rectangularity",
+    "circularity",
+    "area_change_rate",
+    "centroid_movement",
+    "feature_corners",
+    "polarity_ratio",
+    "temporal_rate_variance",
+    "event_density_std",
+    "area_change_2x",
+    "centroid_move_2x",
+    "area_change_3x",
+    "centroid_move_3x"
+  ],
+  "flade": {
+    "data_root": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../..",
+    "partition": "train",
+    "samples_requested": "all",
+    "added_counts": {},
+    "positive_iou_threshold": 0.0
+  },
+  "user_rgb": {
+    "rgb_dataset": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset",
+    "categories": [
+      "fire",
+      "negative"
+    ],
+    "positive_yolo_labels": [
+      "fire",
+      "flame"
+    ],
+    "fire_event_cache": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/fire_v2e_events",
+    "spark_event_cache": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/user_dataset_v2e_events",
+    "v2e_root": "/tmp/v2e",
+    "v2e_resolution": [
+      346,
+      260
+    ],
+    "v2e_disable_slomo": true,
+    "v2e_dvs_params": "clean",
+    "v2e_threshold": 0.2,
+    "window_ms": 33.4,
+    "frame_stride": 5,
+    "max_frames_per_clip": 250,
+    "min_gt_events": 10,
+    "iou_positive_threshold": 0.1,
+    "iou_background_threshold": 0.05,
+    "include_gt_box_features": false,
+    "letterbox_gt": false,
+    "temporal_windows_ms": [
+      33.4,
+      66.8,
+      100.0
+    ],
+    "clip_counts": {
+      "fire/fire_clip01": {
+        "bec_background": 100,
+        "bec_positive": 5
+      },
+      "fire/fire_clip02": {
+        "bec_background": 10,
+        "bec_positive": 44
+      },
+      "fire/fire_clip03": {
+        "bec_background": 43,
+        "bec_positive": 19
+      },
+      "fire/fire_clip04": {
+        "bec_background": 21
+      },
+      "fire/fire_clip05": {
+        "bec_background": 158,
+        "bec_positive": 1
+      },
+      "fire/fire_clip06": {
+        "bec_positive": 28,
+        "bec_background": 8
+      },
+      "fire/fire_clip07": {
+        "bec_background": 83,
+        "bec_positive": 37
+      },
+      "fire/fire_clip08": {
+        "bec_background": 83,
+        "bec_positive": 7
+      },
+      "fire/fire_clip09": {
+        "bec_positive": 148
+      },
+      "fire/fire_clip010": {
+        "bec_positive": 68
+      },
+      "negative/clip01": {
+        "bec_background": 54
+      },
+      "negative/clip02": {
+        "bec_background": 51
+      },
+      "negative/clip03": {
+        "bec_background": 15
+      },
+      "negative/clip04": {
+        "bec_background": 9
+      },
+      "negative/clip05": {
+        "bec_background": 25
+      },
+      "negative/clip06": {
+        "bec_background": 34
+      },
+      "negative/clip07": {
+        "bec_background": 86
+      }
+    },
+    "event_meta": {
+      "fire/fire_clip01": {
+        "category": "fire",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/fire/1.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/fire_v2e_events/fire_clip01/events.h5",
+        "fps": 29.97002997002997,
+        "frame_count": 828,
+        "width": 1920,
+        "height": 1080,
+        "duration_s": 27.6276,
+        "events": 5292520
+      },
+      "fire/fire_clip02": {
+        "category": "fire",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/fire/2.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/fire_v2e_events/fire_clip02/events.h5",
+        "fps": 30.0,
+        "frame_count": 305,
+        "width": 720,
+        "height": 720,
+        "duration_s": 10.166666666666666,
+        "events": 919197
+      },
+      "fire/fire_clip03": {
+        "category": "fire",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/fire/3.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/fire_v2e_events/fire_clip03/events.h5",
+        "fps": 30.0,
+        "frame_count": 332,
+        "width": 720,
+        "height": 1280,
+        "duration_s": 11.066666666666666,
+        "events": 2411297
+      },
+      "fire/fire_clip04": {
+        "category": "fire",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/fire/4.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/fire_v2e_events/fire_clip04/events.h5",
+        "fps": 24.0,
+        "frame_count": 148,
+        "width": 2160,
+        "height": 3840,
+        "duration_s": 6.166666666666667,
+        "events": 539716
+      },
+      "fire/fire_clip05": {
+        "category": "fire",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/fire/5.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/fire_v2e_events/fire_clip05/events.h5",
+        "fps": 30.0,
+        "frame_count": 833,
+        "width": 1280,
+        "height": 720,
+        "duration_s": 27.766666666666666,
+        "events": 2036724
+      },
+      "fire/fire_clip06": {
+        "category": "fire",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/fire/6.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/fire_v2e_events/fire_clip06/events.h5",
+        "fps": 30.0,
+        "frame_count": 393,
+        "width": 1080,
+        "height": 1906,
+        "duration_s": 13.1,
+        "events": 14407093
+      },
+      "fire/fire_clip07": {
+        "category": "fire",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/fire/7.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/fire_v2e_events/fire_clip07/events.h5",
+        "fps": 25.0,
+        "frame_count": 752,
+        "width": 1920,
+        "height": 1080,
+        "duration_s": 30.08,
+        "events": 11803824
+      },
+      "fire/fire_clip08": {
+        "category": "fire",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/fire/8.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/fire_v2e_events/fire_clip08/events.h5",
+        "fps": 25.0,
+        "frame_count": 677,
+        "width": 1920,
+        "height": 1080,
+        "duration_s": 27.08,
+        "events": 10988914
+      },
+      "fire/fire_clip09": {
+        "category": "fire",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/fire/9.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/fire_v2e_events/fire_clip09/events.h5",
+        "fps": 30.0,
+        "frame_count": 739,
+        "width": 1920,
+        "height": 1080,
+        "duration_s": 24.633333333333333,
+        "events": 18417093
+      },
+      "fire/fire_clip010": {
+        "category": "fire",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/fire/10.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/fire_v2e_events/fire_clip010/events.h5",
+        "fps": 29.97002997002997,
+        "frame_count": 339,
+        "width": 1920,
+        "height": 1080,
+        "duration_s": 11.311300000000001,
+        "events": 16068563
+      },
+      "negative/clip01": {
+        "category": "negative",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/negative/1.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/user_dataset_v2e_events/negative/clip01/events.h5",
+        "fps": 25.0,
+        "frame_count": 275,
+        "width": 1920,
+        "height": 1080,
+        "duration_s": 11.0,
+        "events": 380429
+      },
+      "negative/clip02": {
+        "category": "negative",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/negative/2.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/user_dataset_v2e_events/negative/clip02/events.h5",
+        "fps": 24.93197560773494,
+        "frame_count": 260,
+        "width": 1920,
+        "height": 1080,
+        "duration_s": 10.428375355835705,
+        "events": 201675
+      },
+      "negative/clip03": {
+        "category": "negative",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/negative/3.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/user_dataset_v2e_events/negative/clip03/events.h5",
+        "fps": 25.11,
+        "frame_count": 75,
+        "width": 1920,
+        "height": 1080,
+        "duration_s": 2.986857825567503,
+        "events": 48466
+      },
+      "negative/clip04": {
+        "category": "negative",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/negative/4.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/user_dataset_v2e_events/negative/clip04/events.h5",
+        "fps": 25.0,
+        "frame_count": 46,
+        "width": 1920,
+        "height": 1080,
+        "duration_s": 1.84,
+        "events": 22089
+      },
+      "negative/clip05": {
+        "category": "negative",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/negative/5.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/user_dataset_v2e_events/negative/clip05/events.h5",
+        "fps": 25.0,
+        "frame_count": 125,
+        "width": 1920,
+        "height": 1080,
+        "duration_s": 5.0,
+        "events": 254914
+      },
+      "negative/clip06": {
+        "category": "negative",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/negative/6.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/user_dataset_v2e_events/negative/clip06/events.h5",
+        "fps": 30.0,
+        "frame_count": 206,
+        "width": 1080,
+        "height": 1920,
+        "duration_s": 6.866666666666666,
+        "events": 13821501
+      },
+      "negative/clip07": {
+        "category": "negative",
+        "video": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/../../rgb_videos/dataset/negative/7.mp4",
+        "h5": "/home/mathew/work/cocoa-flade/fire-spark-event-detection/bec_svm/artifacts/user_dataset_v2e_events/negative/clip07/events.h5",
+        "fps": 29.951,
+        "frame_count": 448,
+        "width": 720,
+        "height": 1280,
+        "duration_s": 14.957764348435779,
+        "events": 902349
+      }
+    }
+  },
+  "svm": {
+    "kernel": "rbf",
+    "C": 1.0,
+    "gamma": "scale",
+    "class_weight": "balanced",
+    "probability": true,
+    "use_scaler": true,
+    "calibrate_proba": true
+  },
+  "training": {
+    "model": "artifacts/bec_svm_fire_flade_v2e_improved.joblib",
+    "labels_path": "artifacts/bec_svm_fire_flade_v2e_improved.labels.json",
+    "feature_count": 14,
+    "feature_names": [
+      "event_output_rate",
+      "aspect_ratio",
+      "rectangularity",
+      "circularity",
+      "area_change_rate",
+      "centroid_movement",
+      "feature_corners",
+      "polarity_ratio",
+      "temporal_rate_variance",
+      "event_density_std",
+      "area_change_2x",
+      "centroid_move_2x",
+      "area_change_3x",
+      "centroid_move_3x"
+    ],
+    "label_counts": {
+      "background": 811,
+      "Flame": 357
+    },
+    "source_counts": {
+      "fire/fire_clip01": {
+        "background": 100,
+        "Flame": 5
+      },
+      "fire/fire_clip010": {
+        "Flame": 68
+      },
+      "fire/fire_clip02": {
+        "background": 10,
+        "Flame": 44
+      },
+      "fire/fire_clip03": {
+        "background": 43,
+        "Flame": 19
+      },
+      "fire/fire_clip04": {
+        "background": 21
+      },
+      "fire/fire_clip05": {
+        "background": 158,
+        "Flame": 1
+      },
+      "fire/fire_clip06": {
+        "Flame": 28,
+        "background": 8
+      },
+      "fire/fire_clip07": {
+        "background": 83,
+        "Flame": 37
+      },
+      "fire/fire_clip08": {
+        "background": 83,
+        "Flame": 7
+      },
+      "fire/fire_clip09": {
+        "Flame": 148
+      },
+      "hard_negative_mined": {
+        "background": 31
+      },
+      "negative/clip01": {
+        "background": 54
+      },
+      "negative/clip02": {
+        "background": 51
+      },
+      "negative/clip03": {
+        "background": 15
+      },
+      "negative/clip04": {
+        "background": 9
+      },
+      "negative/clip05": {
+        "background": 25
+      },
+      "negative/clip06": {
+        "background": 34
+      },
+      "negative/clip07": {
+        "background": 86
+      }
+    },
+    "heldout_report": {
+      "background": {
+        "precision": 0.9074074074074074,
+        "recall": 0.9074074074074074,
+        "f1-score": 0.9074074074074074,
+        "support": 162.0
+      },
+      "Flame": {
+        "precision": 0.7916666666666666,
+        "recall": 0.7916666666666666,
+        "f1-score": 0.7916666666666666,
+        "support": 72.0
+      },
+      "accuracy": 0.8717948717948718,
+      "macro avg": {
+        "precision": 0.849537037037037,
+        "recall": 0.849537037037037,
+        "f1-score": 0.849537037037037,
+        "support": 234.0
+      },
+      "weighted avg": {
+        "precision": 0.8717948717948718,
+        "recall": 0.8717948717948718,
+        "f1-score": 0.8717948717948718,
+        "support": 234.0
+      }
+    },
+    "heldout_confusion_matrix": [
+      [
+        147,
+        15
+      ],
+      [
+        15,
+        57
+      ]
+    ]
+  }
+}

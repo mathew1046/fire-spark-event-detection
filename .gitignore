@@ -1,0 +1,19 @@
+# Local scratch / archived experiment outputs
+dump/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Dashboard uploads
+bec_svm_dashboard/outputs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
