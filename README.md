@@ -200,7 +200,7 @@ python infer_rgb_video.py /path/to/video.mp4 \
 
 ## Retraining (optional)
 
-Training scripts, v2e caches, and full evaluation pipelines are in `dump/`. See [dump/README.md](dump/README.md) for restoring datasets and scripts. Requires v2e, dv-processing, FlaDE, and the RGB dataset described above.
+Training scripts, v2e caches, and full evaluation pipelines are in . See [dump/README.md](dump/README.md) for restoring datasets and scripts. Requires v2e, dv-processing, FlaDE, and the RGB dataset described above.
 
 ---
 
